@@ -46,7 +46,10 @@ class TestPlugin(private val logger: ColoredLogger) : JavaPlugin(), Listener, Co
         }
         argument("target", OfflinePlayerArgument(offlinePlayerCache)) {
             execute { context ->
-                val target = context.getArgument<OfflinePlayer>("target")
+                val target = context.getArgumentOrNull<OfflinePlayer>("target") ?: run {
+                    context.getExecutor().sendMessage("Player not found")
+                    return@execute
+                }
                 context.getExecutor().sendMessage("Identified the target as $target.")
             }
         }
